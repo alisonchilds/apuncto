@@ -24,8 +24,8 @@ const BLOCKED_PARENTS = new Set([
   'noscript',
   'title',
   'base',
-  'pinpoint-widget',
-  'pinpoint-mark',
+  'apuncto-widget',
+  'apuncto-mark',
 ]);
 
 export type SelectorResult = {
@@ -125,7 +125,7 @@ export function selectorWithin(element: Element, root: Root): string {
  */
 export function generateSelector(element: Element): SelectorResult {
   if (!(element instanceof Element)) {
-    throw new TypeError('Pinpoint expected an Element.');
+    throw new TypeError('Apuncto expected an Element.');
   }
   const shadowPath: string[] = [];
   let current: Element | null = element;
@@ -161,24 +161,24 @@ export function nextSelectableParent(element: Element): Element | null {
   return null;
 }
 
-export function isPinpointNode(node: Element): boolean {
-  if (node.localName === 'pinpoint-widget' || node.localName === 'pinpoint-mark') return true;
+export function isApunctoNode(node: Element): boolean {
+  if (node.localName === 'apuncto-widget' || node.localName === 'apuncto-mark') return true;
   const root = node.getRootNode();
   if (root instanceof ShadowRoot) {
     const host = root.host.localName;
-    return host === 'pinpoint-widget' || host === 'pinpoint-mark';
+    return host === 'apuncto-widget' || host === 'apuncto-mark';
   }
   return false;
 }
 
-/** True for elements Pinpoint should not annotate, or anything inside `data-pinpoint-ignore`. */
+/** True for elements Apuncto should not annotate, or anything inside `data-apuncto-ignore`. */
 export function isIgnoredTarget(node: Element): boolean {
   if (BLOCKED_PARENTS.has(node.localName)) return true;
   let current: Element | null = node;
   const seen = new Set<Element>();
   while (current && !seen.has(current)) {
     seen.add(current);
-    if (current.hasAttribute('data-pinpoint-ignore')) return true;
+    if (current.hasAttribute('data-apuncto-ignore')) return true;
     const root: Node = current.getRootNode();
     if (root instanceof ShadowRoot && current !== root.host) {
       current = current.parentElement ?? root.host;

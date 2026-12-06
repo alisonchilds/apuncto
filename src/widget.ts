@@ -3,11 +3,11 @@ import { createId, readEnvironment } from './context';
 import { elementAttributes, elementBox, elementText } from './describe';
 import { fixedCoordinates, isKeyboardOpen, measureFixedOrigin, revealScrollDelta } from './geometry';
 import { notesToMarkdown } from './markdown';
-import { generateSelector, isPinpointNode, isIgnoredTarget, nextSelectableParent } from './selector';
+import { generateSelector, isApunctoNode, isIgnoredTarget, nextSelectableParent } from './selector';
 import { captureElement } from './snapshot';
 import { loadNotes, saveNotes } from './storage';
 import { MARK_STYLES, WIDGET_STYLES } from './styles';
-import type { Box, PinpointOptions, Note } from './types';
+import type { Box, ApunctoOptions, Note } from './types';
 import { postNote } from './webhook';
 
 type Draft = {
@@ -103,7 +103,7 @@ function button(className: string, label: string): HTMLButtonElement {
   return el;
 }
 
-class PinpointMark extends HTMLElement {
+class ApunctoMark extends HTMLElement {
   private readonly label: HTMLSpanElement;
 
   constructor() {
@@ -135,7 +135,7 @@ class PinpointMark extends HTMLElement {
   }
 }
 
-class PinpointWidget extends HTMLElement {
+class ApunctoWidget extends HTMLElement {
   private readonly root: ShadowRoot;
   private readonly launcher: HTMLButtonElement;
   private readonly iconSlot: HTMLSpanElement;
@@ -176,7 +176,7 @@ class PinpointWidget extends HTMLElement {
     this.sheet.hidden = true;
     this.sheet.setAttribute('role', 'dialog');
     this.sheet.setAttribute('aria-modal', 'true');
-    this.sheet.setAttribute('aria-labelledby', 'pinpoint-title');
+    this.sheet.setAttribute('aria-labelledby', 'apuncto-title');
     this.sheet.addEventListener('keydown', (event) => this.trapTab(event));
 
     const handle = document.createElement('div');
@@ -234,7 +234,7 @@ class PinpointWidget extends HTMLElement {
     const dialog = view.mode === 'list' || view.mode === 'compose';
     this.launcher.hidden = dialog;
     this.launcher.setAttribute('aria-pressed', picking ? 'true' : 'false');
-    this.launcher.setAttribute('aria-label', view.mode === 'idle' || view.mode === 'picking' ? view.label : 'Pinpoint');
+    this.launcher.setAttribute('aria-label', view.mode === 'idle' || view.mode === 'picking' ? view.label : 'Apuncto');
     this.iconSlot.replaceChildren(picking ? icon(CLOSE_PATHS) : icon(NOTE_PATHS));
     if (view.mode === 'idle' && view.count > 0) {
       this.badge.hidden = false;
@@ -269,7 +269,7 @@ class PinpointWidget extends HTMLElement {
   private renderList(view: ListView): void {
     this.composeSession = -1;
     this.heading = document.createElement('h2');
-    this.heading.id = 'pinpoint-title';
+    this.heading.id = 'apuncto-title';
     this.heading.tabIndex = -1;
     this.heading.textContent = 'Notes';
     const sub = document.createElement('p');
@@ -326,7 +326,7 @@ class PinpointWidget extends HTMLElement {
     if (this.composeSession !== view.session || !this.textarea) {
       this.composeSession = view.session;
       this.heading = document.createElement('h2');
-      this.heading.id = 'pinpoint-title';
+      this.heading.id = 'apuncto-title';
       this.heading.tabIndex = -1;
       this.heading.textContent = view.heading;
 
@@ -415,8 +415,8 @@ class PinpointWidget extends HTMLElement {
 }
 
 function defineElements(): void {
-  if (!customElements.get('pinpoint-widget')) customElements.define('pinpoint-widget', PinpointWidget);
-  if (!customElements.get('pinpoint-mark')) customElements.define('pinpoint-mark', PinpointMark);
+  if (!customElements.get('apuncto-widget')) customElements.define('apuncto-widget', ApunctoWidget);
+  if (!customElements.get('apuncto-mark')) customElements.define('apuncto-mark', ApunctoMark);
 }
 
 function selectionTarget(): { element: Element; text: string } | null {
@@ -426,14 +426,14 @@ function selectionTarget(): { element: Element; text: string } | null {
   if (!text) return null;
   const node = selection.anchorNode;
   const element = node instanceof Element ? node : node?.parentElement ?? null;
-  if (!element || isPinpointNode(element) || isIgnoredTarget(element)) return null;
+  if (!element || isApunctoNode(element) || isIgnoredTarget(element)) return null;
   return { element, text: text.slice(0, 500) };
 }
 
 function eventTarget(event: Event): Element | null {
   for (const node of event.composedPath()) {
     if (!(node instanceof Element)) continue;
-    if (isPinpointNode(node) || isIgnoredTarget(node)) return null;
+    if (isApunctoNode(node) || isIgnoredTarget(node)) return null;
     return node;
   }
   return null;
@@ -445,10 +445,10 @@ function wait(ms: number): Promise<void> {
   });
 }
 
-export class PinpointController {
-  private readonly options: PinpointOptions;
-  private host: PinpointWidget | null = null;
-  private mark: PinpointMark | null = null;
+export class ApunctoController {
+  private readonly options: ApunctoOptions;
+  private host: ApunctoWidget | null = null;
+  private mark: ApunctoMark | null = null;
   private notes: Note[] = [];
   private mode: View['mode'] = 'idle';
   private draft: Draft | null = null;
@@ -470,7 +470,7 @@ export class PinpointController {
   private frame = 0;
   private copyTimer = 0;
 
-  constructor(options: PinpointOptions) {
+  constructor(options: ApunctoOptions) {
     this.options = options;
   }
 
@@ -507,11 +507,11 @@ export class PinpointController {
     } catch {
       this.notes = [];
     }
-    this.host = document.createElement('pinpoint-widget') as PinpointWidget;
-    this.host.setAttribute('data-pinpoint-ignore', '');
-    this.mark = document.createElement('pinpoint-mark') as PinpointMark;
+    this.host = document.createElement('apuncto-widget') as ApunctoWidget;
+    this.host.setAttribute('data-apuncto-ignore', '');
+    this.mark = document.createElement('apuncto-mark') as ApunctoMark;
     this.mark.hidden = true;
-    this.mark.setAttribute('data-pinpoint-ignore', '');
+    this.mark.setAttribute('data-apuncto-ignore', '');
     this.host.bind({
       onLauncher: () => this.onLauncher(),
       onCancel: () => this.onCancel(),
@@ -668,7 +668,7 @@ export class PinpointController {
     const current = this.draft?.element;
     if (!current) return;
     const parent = nextSelectableParent(current);
-    if (!parent || isPinpointNode(parent) || isIgnoredTarget(parent)) return;
+    if (!parent || isApunctoNode(parent) || isIgnoredTarget(parent)) return;
     this.assignTarget(parent, this.draft?.selectionText ?? null);
     this.confirmEditDelete = false;
     this.render();
@@ -962,7 +962,7 @@ export class PinpointController {
         selectionText: draft.selectionText,
         body: draft.body,
         canSave: draft.body.trim().length > 0 && !this.saving,
-        canParent: Boolean(parent && !isPinpointNode(parent) && !isIgnoredTarget(parent)),
+        canParent: Boolean(parent && !isApunctoNode(parent) && !isIgnoredTarget(parent)),
         confirmDelete: this.confirmEditDelete,
         status: this.status,
       };
@@ -971,7 +971,7 @@ export class PinpointController {
     return {
       mode: 'idle',
       count,
-      label: count > 0 ? `Open Pinpoint notes, ${count} saved` : 'Start a Pinpoint note',
+      label: count > 0 ? `Open Apuncto notes, ${count} saved` : 'Start an Apuncto note',
       status: this.status,
     };
   }

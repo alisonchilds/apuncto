@@ -2,24 +2,24 @@ import { shouldActivate, type EnableEnv } from './enable';
 import { notesToMarkdown } from './markdown';
 import { generateSelector } from './selector';
 import { loadNotes } from './storage';
-import type { PinpointHandle, PinpointOptions, Note } from './types';
-import { PinpointController } from './widget';
+import type { ApunctoHandle, ApunctoOptions, Note } from './types';
+import { ApunctoController } from './widget';
 
 export { notesToMarkdown, generateSelector };
-export type { Box, PinpointHandle, PinpointOptions, Note } from './types';
-export { PINPOINT_VERSION } from './types';
+export type { Box, ApunctoHandle, ApunctoOptions, Note } from './types';
+export { APUNCTO_VERSION } from './types';
 
 declare global {
   interface Window {
-    /** Read once by the script-tag build before Pinpoint mounts. */
-    pinpointConfig?: import('./types').PinpointOptions;
-    /** Used when `pinpointConfig` is absent. Ignored if `start` is already a function. */
-    pinpoint?: import('./types').PinpointOptions;
+    /** Read once by the script-tag build before Apuncto mounts. */
+    apunctoConfig?: import('./types').ApunctoOptions;
+    /** Used when `apunctoConfig` is absent. Ignored if `start` is already a function. */
+    apuncto?: import('./types').ApunctoOptions;
   }
 }
 
-let current: PinpointHandle | null = null;
-let controller: PinpointController | null = null;
+let current: ApunctoHandle | null = null;
+let controller: ApunctoController | null = null;
 
 function browserEnv(): EnableEnv {
   let nodeEnv: string | undefined;
@@ -52,13 +52,13 @@ function storedNotes(queryParam?: string): Note[] {
 }
 
 /**
- * Mount Pinpoint, or return an inactive handle when the enablement rules say to stay hidden.
+ * Mount Apuncto, or return an inactive handle when the enablement rules say to stay hidden.
  * Calling `start` again replaces the previous widget.
  */
-export function start(options: PinpointOptions = {}): PinpointHandle {
+export function start(options: ApunctoOptions = {}): ApunctoHandle {
   stop();
   if (typeof document === 'undefined' || !shouldActivate(options, browserEnv())) {
-    const handle: PinpointHandle = {
+    const handle: ApunctoHandle = {
       active: false,
       stop() {
         if (current === handle) current = null;
@@ -69,12 +69,12 @@ export function start(options: PinpointOptions = {}): PinpointHandle {
     return handle;
   }
 
-  const next = new PinpointController(options);
+  const next = new ApunctoController(options);
   try {
     next.start();
   } catch {
     next.stop();
-    const handle: PinpointHandle = {
+    const handle: ApunctoHandle = {
       active: false,
       stop() {},
       getNotes: () => storedNotes(options.queryParam),
@@ -83,7 +83,7 @@ export function start(options: PinpointOptions = {}): PinpointHandle {
     return handle;
   }
 
-  const handle: PinpointHandle = {
+  const handle: ApunctoHandle = {
     active: true,
     stop() {
       next.stop();
