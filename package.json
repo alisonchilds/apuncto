@@ -1,7 +1,7 @@
 {
-  "name": "fixit-ui",
+  "name": "pinpoint-ui",
   "version": "0.1.0",
-  "description": "Visual feedback for web apps. Tap an element on your phone or desktop, leave a note, and hand a coding agent a clear fix. Not Meta's Python linter.",
+  "description": "Visual feedback for web apps. Tap an element on your phone or desktop, leave a note, and hand a coding agent a clear brief.",
   "license": "MIT",
   "type": "module",
   "author": "alisonchilds",
@@ -14,7 +14,7 @@
     "url": "https://github.com/alisonchilds/tapnote/issues"
   },
   "keywords": [
-    "fixit-ui",
+    "pinpoint-ui",
     "visual-feedback",
     "annotation",
     "web-component",
@@ -29,8 +29,8 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "unpkg": "./dist/fixit.js",
-  "jsdelivr": "./dist/fixit.js",
+  "unpkg": "./dist/pinpoint.js",
+  "jsdelivr": "./dist/pinpoint.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

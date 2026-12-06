@@ -1,4 +1,4 @@
-/* Loud button rules prove Fixit does not inherit the host page's control styles. */
+/* Loud button rules prove Pinpoint does not inherit the host page's control styles. */
 button {
   background: #ff00ff;
   color: #ff00ff;

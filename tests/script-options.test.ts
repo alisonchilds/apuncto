@@ -3,13 +3,13 @@ import { readScriptOptions } from '../src/scriptOptions';
 
 afterEach(() => {
   document.body.innerHTML = '';
-  delete window.fixitConfig;
-  delete window.fixit;
+  delete window.pinpointConfig;
+  delete window.pinpoint;
 });
 
 describe('readScriptOptions', () => {
   test('data attributes override the global config', () => {
-    window.fixitConfig = { endpoint: '/from-config', queryParam: 'review', screenshot: true };
+    window.pinpointConfig = { endpoint: '/from-config', queryParam: 'review', screenshot: true };
     const script = document.createElement('script');
     script.dataset.endpoint = '/from-script';
     script.dataset.enabled = 'true';
@@ -23,8 +23,8 @@ describe('readScriptOptions', () => {
     });
   });
 
-  test('reads a plain window.fixit object', () => {
-    window.fixit = { enabled: true, storageFlag: 'show-fixit' };
-    expect(readScriptOptions()).toMatchObject({ enabled: true, storageFlag: 'show-fixit' });
+  test('reads a plain window.pinpoint object', () => {
+    window.pinpoint = { enabled: true, storageFlag: 'show-pinpoint' };
+    expect(readScriptOptions()).toMatchObject({ enabled: true, storageFlag: 'show-pinpoint' });
   });
 });

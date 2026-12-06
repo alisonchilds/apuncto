@@ -11,7 +11,7 @@ export function notesStorageKey(href: string, queryParam = DEFAULT_QUERY_PARAM):
   const url = new URL(href);
   url.searchParams.delete(queryParam);
   url.searchParams.sort();
-  return `fixit:notes:${url.origin}${url.pathname}${url.search}${url.hash}`;
+  return `pinpoint:notes:${url.origin}${url.pathname}${url.search}${url.hash}`;
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {

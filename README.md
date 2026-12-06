@@ -1,65 +1,63 @@
-# Fixit
+# Pinpoint
 
-Fixit is a visual feedback tool for web apps. Tap any element on a phone or a desktop, leave a note, and copy a markdown brief a coding agent can act on.
-
-This is not [Meta’s Python linter](https://github.com/Instagram/Fixit), which happens to share the name. Fixit here is a small widget you add to a website.
+Pinpoint is a visual feedback tool for web apps. Tap any element on a phone or a desktop, leave a note, and copy a markdown brief a coding agent can act on.
 
 Notes stay in `localStorage` on the device. Nothing is sent anywhere unless you set an `endpoint`.
 
 ## Install
 
-The package name on npm is `fixit-ui` (`fixit` is already taken). It has no runtime dependencies. React is an optional peer, used only by the wrapper.
+The package name on npm is `pinpoint-ui` (`pinpoint` is already taken). It has no runtime dependencies. React is an optional peer, used only by the wrapper.
 
 ### Script tag
 
-Build or copy `dist/fixit.js`, then:
+Build or copy `dist/pinpoint.js`, then:
 
 ```html
 <script>
-  window.fixitConfig = {
-    endpoint: "https://example.com/api/fixit"
+  window.pinpointConfig = {
+    endpoint: "https://example.com/api/pinpoint"
   };
 </script>
-<script src="/fixit.js"></script>
+<script src="/pinpoint.js"></script>
 ```
 
-`window.fixit` is also read, if it is a plain options object. Data attributes on the script tag override it:
+`window.pinpoint` is also read, if it is a plain options object. Data attributes on the script tag override it:
 
 ```html
 <script
-  src="/fixit.js"
+  src="/pinpoint.js"
   data-enabled="true"
-  data-endpoint="https://example.com/api/fixit"
-  data-query-param="fixit"
-  data-storage-flag="fixit"
+  data-endpoint="https://example.com/api/pinpoint"
+  data-query-param="pinpoint"
+  data-storage-flag="pinpoint"
   data-screenshot="true"
 ></script>
 ```
 
-The script tag build registers `window.fixitUi.start` and `window.fixitUi.stop`. It does not overwrite `window.fixit`.
+The script tag build registers `window.pinpointUi.start` and `window.pinpointUi.stop`. It does not overwrite `window.pinpoint`.
 
 ### npm
 
 ```bash
-npm install fixit-ui
+npm install pinpoint-ui
 ```
 
 ```ts
-import { start } from "fixit-ui";
+import { start } from "pinpoint-ui";
 
 start({
   enabled: import.meta.env.DEV,
-  endpoint: "/api/fixit"
+  endpoint: "/api/pinpoint"
 });
 ```
 
 ### React
 
 ```tsx
-import { Fixit } from "fixit-ui/react";
+import { Pinpoint } from "pinpoint-ui/react";
 
 export function App() {
-  return <Fixit enabled={import.meta.env.DEV} endpoint="/api/fixit" />;
+  return <Pinpoint enabled={import.meta.env.DEV} endpoint="/api/pinpoint" />;
 }
 ```
 
@@ -73,28 +71,28 @@ A single round button sits over the page. It does not restyle the host: controls
 - Tap or click an element. It is outlined, and the note sheet opens. **Parent** walks up one element, which is the reliable way to hit a small control on a phone. You can also select text and annotate that passage.
 - The sheet uses a 16px field so iOS Safari does not zoom on focus. It follows the visual viewport, so it sits above the keyboard, and it respects the safe area when the keyboard is closed. Dictation uses the normal system keyboard.
 - **Save** keeps the note for this page. **Copy for agent** puts markdown on the clipboard. **Delete** asks you to confirm.
-- Add `data-fixit-ignore` to anything that should not be annotated (cookie banners, your own chat).
+- Add `data-pinpoint-ignore` to anything that should not be annotated (cookie banners, your own chat).
 
 ## When it appears
 
-Fixit is off unless one of these is true, checked in order:
+Pinpoint is off unless one of these is true, checked in order:
 
 1. `enabled` is a boolean, or a function that returns one. This wins over everything else, including a query param.
-2. The URL has the query param (`fixit` by default). `?fixit` and `?fixit=1` turn it on. `?fixit=0`, `false`, or `off` do not.
-3. `localStorage` has the flag (`fixit` by default) set to `1`, `true`, or `on`.
+2. The URL has the query param (`pinpoint` by default). `?pinpoint` and `?pinpoint=1` turn it on. `?pinpoint=0`, `false`, or `off` do not.
+3. `localStorage` has the flag (`pinpoint` by default) set to `1`, `true`, or `on`.
 4. `NODE_ENV` is `development`.
 
-A production build with none of those stays hidden. On a phone, open `https://yoursite.com/pricing?fixit=1`, or run `localStorage.setItem("fixit", "1")` once and reload.
+A production build with none of those stays hidden. On a phone, open `https://yoursite.com/pricing?pinpoint=1`, or run `localStorage.setItem("pinpoint", "1")` once and reload.
 
-The `fixit` query param is not part of the storage key, so turning the tool on does not split the notes for that page. Other query params and the hash are part of the key.
+The `pinpoint` query param is not part of the storage key, so turning the tool on does not split the notes for that page. Other query params and the hash are part of the key.
 
 ## Config
 
 | Option | Default | |
 | --- | --- | --- |
 | `enabled` | unset | `boolean` or `() => boolean`. |
-| `queryParam` | `"fixit"` | Opt-in query parameter. |
-| `storageFlag` | `"fixit"` | Opt-in `localStorage` key. |
+| `queryParam` | `"pinpoint"` | Opt-in query parameter. |
+| `storageFlag` | `"pinpoint"` | Opt-in `localStorage` key. |
 | `endpoint` | unset | `http` or `https` URL. Each save `POST`s the JSON below. |
 | `headers` | none | Extra headers. `content-type` is always `application/json`. |
 | `credentials` | `"omit"` | Cookies are not sent unless you opt in. |
@@ -110,7 +108,7 @@ The `fixit` query param is not part of the storage key, so turning the tool on d
 ```json
 {
   "version": 1,
-  "source": "fixit-ui",
+  "source": "pinpoint-ui",
   "sentAt": "2026-12-06T12:34:56.000Z",
   "note": {
     "id": "6f1c0b3e-1c0a-4e0a-9c2a-0b1c2d3e4f5a",
@@ -156,8 +154,8 @@ Capture is a best-effort raster of the element (a canvas or image when that is p
 
 ## Privacy
 
-- Notes, selectors, and screenshots live in `localStorage` under keys starting with `fixit:notes:`.
-- The enablement flag, if you set one, is a separate key (`fixit` by default).
+- Notes, selectors, and screenshots live in `localStorage` under keys starting with `pinpoint:notes:`.
+- The enablement flag, if you set one, is a separate key (`pinpoint` by default).
 - There is no analytics call and no request unless `endpoint` is set.
 - Webhook requests use `credentials: "omit"` unless you change it.
 - Input and textarea **values** are not copied. Labels, placeholders, and visible text are.
@@ -171,11 +169,11 @@ npm test
 npm run dev
 ```
 
-`npm run dev` serves the demo at `http://localhost:5173`. The demo forces Fixit on. `npm run build` writes the library to `dist/` (`index.js`, `react.js`, and the script-tag `fixit.js`). `npm run build:demo` writes a static demo to `demo-dist/`.
+`npm run dev` serves the demo at `http://localhost:5173`. The demo forces Pinpoint on. `npm run build` writes the library to `dist/` (`index.js`, `react.js`, and the script-tag `pinpoint.js`). `npm run build:demo` writes a static demo to `demo-dist/`.
 
 GitHub Actions runs the tests and both builds.
 
-To try a production-like opt-in, serve a page that calls `start()` with no `enabled` flag and open it with `?fixit=1`.
+To try a production-like opt-in, serve a page that calls `start()` with no `enabled` flag and open it with `?pinpoint=1`.
 
 ## License
 

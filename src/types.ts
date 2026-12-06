@@ -41,16 +41,16 @@ export type Note = {
   screenshot: string | null;
 };
 
-export type FixitOptions = {
+export type PinpointOptions = {
   /**
    * Force the widget on or off.
-   * When omitted, Fixit turns on for `NODE_ENV=development`, for `?fixit` (unless the value is 0/false/off),
-   * or when localStorage `fixit` is `1`, `true`, or `on`. Otherwise it stays off.
+   * When omitted, Pinpoint turns on for `NODE_ENV=development`, for `?pinpoint` (unless the value is 0/false/off),
+   * or when localStorage `pinpoint` is `1`, `true`, or `on`. Otherwise it stays off.
    */
   enabled?: boolean | (() => boolean);
-  /** Query parameter that opts in. Default `fixit`. */
+  /** Query parameter that opts in. Default `pinpoint`. */
   queryParam?: string;
-  /** localStorage key that opts in when set to `1`, `true`, or `on`. Default `fixit`. */
+  /** localStorage key that opts in when set to `1`, `true`, or `on`. Default `pinpoint`. */
   storageFlag?: string;
   /** HTTPS or HTTP URL that receives each saved note as JSON. */
   endpoint?: string;
@@ -64,13 +64,13 @@ export type FixitOptions = {
   onDelete?: (note: Note) => void;
 };
 
-export type FixitHandle = {
-  /** False when Fixit stayed hidden because it is not enabled. */
+export type PinpointHandle = {
+  /** False when Pinpoint stayed hidden because it is not enabled. */
   active: boolean;
   stop: () => void;
   getNotes: () => Note[];
 };
 
-export const FIXIT_VERSION = '0.1.0';
-export const DEFAULT_QUERY_PARAM = 'fixit';
-export const DEFAULT_STORAGE_FLAG = 'fixit';
+export const PINPOINT_VERSION = '0.1.0';
+export const DEFAULT_QUERY_PARAM = 'pinpoint';
+export const DEFAULT_STORAGE_FLAG = 'pinpoint';

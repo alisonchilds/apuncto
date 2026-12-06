@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { start, type FixitOptions } from './index';
+import { start, type PinpointOptions } from './index';
 
-export type FixitProps = FixitOptions;
+export type PinpointProps = PinpointOptions;
 
 /**
- * Mount Fixit while this component is on the page.
+ * Mount Pinpoint while this component is on the page.
  * Callbacks are read from the latest render, so inline functions are safe.
  */
-export function Fixit(props: FixitProps): null {
+export function Pinpoint(props: PinpointProps): null {
   const latest = useRef(props);
   latest.current = props;
   const { enabled, endpoint, queryParam, storageFlag, screenshot, credentials } = props;

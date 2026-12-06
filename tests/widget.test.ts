@@ -19,8 +19,8 @@ afterEach(() => {
 });
 
 function shadow(): ShadowRoot {
-  const root = document.querySelector('fixit-widget')?.shadowRoot;
-  if (!root) throw new Error('Fixit shadow root missing');
+  const root = document.querySelector('pinpoint-widget')?.shadowRoot;
+  if (!root) throw new Error('Pinpoint shadow root missing');
   return root;
 }
 
@@ -46,7 +46,7 @@ describe('widget', () => {
   test('stays out of the page when it is not enabled', () => {
     const handle = start({ screenshot: false });
     expect(handle.active).toBe(false);
-    expect(document.querySelector('fixit-widget')).toBeNull();
+    expect(document.querySelector('pinpoint-widget')).toBeNull();
   });
 
   test('keeps its controls inside shadow DOM', () => {
@@ -96,7 +96,7 @@ describe('widget', () => {
     press('Delete').click();
     press('Confirm').click();
     expect(handle.getNotes()).toEqual([]);
-    expect(shadow().querySelector('.launcher')?.getAttribute('aria-label')).toBe('Start a Fixit note');
+    expect(shadow().querySelector('.launcher')?.getAttribute('aria-label')).toBe('Start a Pinpoint note');
   });
 
   test('moves the selection to the parent element', () => {

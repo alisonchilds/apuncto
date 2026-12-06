@@ -49,7 +49,7 @@ const sample: Note = {
 
 describe('storage', () => {
   test('keys ignore the enablement param and keep the rest of the url', () => {
-    expect(notesStorageKey('https://example.com/market?fixit=1&tab=oats#basket')).toBe(
+    expect(notesStorageKey('https://example.com/market?pinpoint=1&tab=oats#basket')).toBe(
       notesStorageKey('https://example.com/market?tab=oats#basket'),
     );
     expect(notesStorageKey('https://example.com/market?tab=oats#basket')).toContain('#basket');
@@ -58,7 +58,7 @@ describe('storage', () => {
 
   test('round-trips notes and ignores corrupt payloads', () => {
     const store = memory();
-    saveNotes(store, 'https://example.com/market?fixit=1', [sample]);
+    saveNotes(store, 'https://example.com/market?pinpoint=1', [sample]);
     expect(loadNotes(store, 'https://example.com/market')[0]?.body).toBe('Move this down.');
     store.setItem(notesStorageKey('https://example.com/market'), '{');
     expect(loadNotes(store, 'https://example.com/market')).toEqual([]);

@@ -32,7 +32,7 @@ describe('webhook payload', () => {
     const body = toWebhookBody(note, '2026-12-06T12:34:56.000Z');
     expect(body).toEqual({
       version: 1,
-      source: 'fixit-ui',
+      source: 'pinpoint-ui',
       sentAt: '2026-12-06T12:34:56.000Z',
       note,
     });
@@ -59,7 +59,7 @@ describe('webhook payload', () => {
     expect(init.method).toBe('POST');
     expect(init.credentials).toBe('omit');
     expect(init.headers).toMatchObject({ 'content-type': 'application/json', 'x-token': 'abc' });
-    expect(JSON.parse(String(init.body))).toMatchObject({ version: 1, source: 'fixit-ui', note: { id: 'n1' } });
+    expect(JSON.parse(String(init.body))).toMatchObject({ version: 1, source: 'pinpoint-ui', note: { id: 'n1' } });
   });
 
   test('rejects a non-http endpoint before calling fetch', async () => {

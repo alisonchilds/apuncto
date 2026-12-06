@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 import { afterEach, expect, test } from 'vitest';
 import { stop } from '../src/index';
-import { Fixit } from '../src/react';
+import { Pinpoint } from '../src/react';
 
 afterEach(() => {
   stop();
@@ -18,11 +18,11 @@ test('mounts the widget and removes it on unmount', async () => {
   document.body.append(host);
   const root = createRoot(host);
   await act(async () => {
-    root.render(createElement(Fixit, { enabled: true, screenshot: false }));
+    root.render(createElement(Pinpoint, { enabled: true, screenshot: false }));
   });
-  expect(document.querySelector('fixit-widget')).not.toBeNull();
+  expect(document.querySelector('pinpoint-widget')).not.toBeNull();
   await act(async () => {
     root.unmount();
   });
-  expect(document.querySelector('fixit-widget')).toBeNull();
+  expect(document.querySelector('pinpoint-widget')).toBeNull();
 });

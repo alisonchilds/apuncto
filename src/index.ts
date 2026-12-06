@@ -2,24 +2,24 @@ import { shouldActivate, type EnableEnv } from './enable';
 import { notesToMarkdown } from './markdown';
 import { generateSelector } from './selector';
 import { loadNotes } from './storage';
-import type { FixitHandle, FixitOptions, Note } from './types';
-import { FixitController } from './widget';
+import type { PinpointHandle, PinpointOptions, Note } from './types';
+import { PinpointController } from './widget';
 
 export { notesToMarkdown, generateSelector };
-export type { Box, FixitHandle, FixitOptions, Note } from './types';
-export { FIXIT_VERSION } from './types';
+export type { Box, PinpointHandle, PinpointOptions, Note } from './types';
+export { PINPOINT_VERSION } from './types';
 
 declare global {
   interface Window {
-    /** Read once by the script-tag build before Fixit mounts. */
-    fixitConfig?: import('./types').FixitOptions;
-    /** Used when `fixitConfig` is absent. Ignored if `start` is already a function. */
-    fixit?: import('./types').FixitOptions;
+    /** Read once by the script-tag build before Pinpoint mounts. */
+    pinpointConfig?: import('./types').PinpointOptions;
+    /** Used when `pinpointConfig` is absent. Ignored if `start` is already a function. */
+    pinpoint?: import('./types').PinpointOptions;
   }
 }
 
-let current: FixitHandle | null = null;
-let controller: FixitController | null = null;
+let current: PinpointHandle | null = null;
+let controller: PinpointController | null = null;
 
 function browserEnv(): EnableEnv {
   let nodeEnv: string | undefined;
@@ -52,13 +52,13 @@ function storedNotes(queryParam?: string): Note[] {
 }
 
 /**
- * Mount Fixit, or return an inactive handle when the enablement rules say to stay hidden.
+ * Mount Pinpoint, or return an inactive handle when the enablement rules say to stay hidden.
  * Calling `start` again replaces the previous widget.
  */
-export function start(options: FixitOptions = {}): FixitHandle {
+export function start(options: PinpointOptions = {}): PinpointHandle {
   stop();
   if (typeof document === 'undefined' || !shouldActivate(options, browserEnv())) {
-    const handle: FixitHandle = {
+    const handle: PinpointHandle = {
       active: false,
       stop() {
         if (current === handle) current = null;
@@ -69,12 +69,12 @@ export function start(options: FixitOptions = {}): FixitHandle {
     return handle;
   }
 
-  const next = new FixitController(options);
+  const next = new PinpointController(options);
   try {
     next.start();
   } catch {
     next.stop();
-    const handle: FixitHandle = {
+    const handle: PinpointHandle = {
       active: false,
       stop() {},
       getNotes: () => storedNotes(options.queryParam),
@@ -83,7 +83,7 @@ export function start(options: FixitOptions = {}): FixitHandle {
     return handle;
   }
 
-  const handle: FixitHandle = {
+  const handle: PinpointHandle = {
     active: true,
     stop() {
       next.stop();

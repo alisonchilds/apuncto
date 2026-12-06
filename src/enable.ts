@@ -1,4 +1,4 @@
-import { DEFAULT_QUERY_PARAM, DEFAULT_STORAGE_FLAG, type FixitOptions } from './types';
+import { DEFAULT_QUERY_PARAM, DEFAULT_STORAGE_FLAG, type PinpointOptions } from './types';
 
 export type EnableEnv = {
   search: string;
@@ -14,7 +14,7 @@ const ON_FLAG_VALUES = new Set(['1', 'true', 'on']);
  * An explicit `enabled` boolean or function wins. Otherwise a query param or localStorage
  * flag opts in, and a development Node environment opts in. Production stays off.
  */
-export function shouldActivate(options: FixitOptions | undefined, env: EnableEnv): boolean {
+export function shouldActivate(options: PinpointOptions | undefined, env: EnableEnv): boolean {
   const opts = options ?? {};
   if (typeof opts.enabled === 'function') {
     try {

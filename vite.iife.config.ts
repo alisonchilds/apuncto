@@ -5,9 +5,9 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/auto.ts'),
-      name: 'fixitUi',
+      name: 'pinpointUi',
       formats: ['iife'],
-      fileName: () => 'fixit.js',
+      fileName: () => 'pinpoint.js',
     },
     outDir: 'dist',
     emptyOutDir: false,

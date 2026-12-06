@@ -41,7 +41,7 @@ export function isKeyboardOpen(layoutHeight: number, visualHeight: number): bool
 
 export function measureFixedOrigin(): { top: number; left: number } {
   const probe = document.createElement('div');
-  probe.setAttribute('data-fixit-ignore', '');
+  probe.setAttribute('data-pinpoint-ignore', '');
   probe.style.setProperty('position', 'fixed', 'important');
   probe.style.setProperty('top', '0', 'important');
   probe.style.setProperty('left', '0', 'important');

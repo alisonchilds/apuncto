@@ -33,7 +33,7 @@ function quote(value: string): string {
  * Screenshots are not inlined; a data URL would drown the brief. The webhook payload carries the image.
  */
 export function notesToMarkdown(notes: Note[]): string {
-  if (notes.length === 0) return '# Fixit\n\nNo notes yet.\n';
+  if (notes.length === 0) return '# Pinpoint\n\nNo notes yet.\n';
 
   const groups: Note[][] = [];
   for (const note of notes) {
@@ -42,7 +42,7 @@ export function notesToMarkdown(notes: Note[]): string {
     else groups.push([note]);
   }
 
-  const lines: string[] = ['# Fixit', '', 'Visual notes for a coding agent.', ''];
+  const lines: string[] = ['# Pinpoint', '', 'Visual notes for a coding agent.', ''];
   for (const group of groups) {
     const page = group[0].page;
     const view = group[0].viewport;

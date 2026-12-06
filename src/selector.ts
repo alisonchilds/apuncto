@@ -24,8 +24,8 @@ const BLOCKED_PARENTS = new Set([
   'noscript',
   'title',
   'base',
-  'fixit-widget',
-  'fixit-mark',
+  'pinpoint-widget',
+  'pinpoint-mark',
 ]);
 
 export type SelectorResult = {
@@ -125,7 +125,7 @@ export function selectorWithin(element: Element, root: Root): string {
  */
 export function generateSelector(element: Element): SelectorResult {
   if (!(element instanceof Element)) {
-    throw new TypeError('Fixit expected an Element.');
+    throw new TypeError('Pinpoint expected an Element.');
   }
   const shadowPath: string[] = [];
   let current: Element | null = element;
@@ -161,24 +161,24 @@ export function nextSelectableParent(element: Element): Element | null {
   return null;
 }
 
-export function isFixitNode(node: Element): boolean {
-  if (node.localName === 'fixit-widget' || node.localName === 'fixit-mark') return true;
+export function isPinpointNode(node: Element): boolean {
+  if (node.localName === 'pinpoint-widget' || node.localName === 'pinpoint-mark') return true;
   const root = node.getRootNode();
   if (root instanceof ShadowRoot) {
     const host = root.host.localName;
-    return host === 'fixit-widget' || host === 'fixit-mark';
+    return host === 'pinpoint-widget' || host === 'pinpoint-mark';
   }
   return false;
 }
 
-/** True for elements Fixit should not annotate, or anything inside `data-fixit-ignore`. */
+/** True for elements Pinpoint should not annotate, or anything inside `data-pinpoint-ignore`. */
 export function isIgnoredTarget(node: Element): boolean {
   if (BLOCKED_PARENTS.has(node.localName)) return true;
   let current: Element | null = node;
   const seen = new Set<Element>();
   while (current && !seen.has(current)) {
     seen.add(current);
-    if (current.hasAttribute('data-fixit-ignore')) return true;
+    if (current.hasAttribute('data-pinpoint-ignore')) return true;
     const root: Node = current.getRootNode();
     if (root instanceof ShadowRoot && current !== root.host) {
       current = current.parentElement ?? root.host;
