@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Kindred Market — Fixit demo</title>
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <div class="site">
+      <header class="top">
+        <a class="word" href="#top">Kindred Market</a>
+        <nav aria-label="Primary">
+          <a href="#market">Shop</a>
+          <a href="#note">Journal</a>
+          <a href="#visit">Visit</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <p class="eyebrow">Harbor delivery · Tuesday</p>
+          <h1 id="hero-title">Groceries for the week, chosen with care.</h1>
+          <p class="lede">A short list from the morning market. Fruit, grain, and a jar of something sweet — packed so it survives the walk home.</p>
+          <a class="btn" id="browse" href="#market">Browse the market</a>
+        </section>
+
+        <section id="market" aria-labelledby="market-title">
+          <h2 id="market-title">This week’s crate</h2>
+          <ul class="cards">
+            <li>
+              <article id="oats" class="card">
+                <div class="swatch oats" aria-hidden="true"></div>
+                <div class="card-row">
+                  <div>
+                    <h3>Rolled oats</h3>
+                    <p>$6 · 750 g</p>
+                  </div>
+                  <button class="icon-btn" type="button" aria-label="Add oats">+</button>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article id="oranges" class="card">
+                <div class="swatch oranges" aria-hidden="true"></div>
+                <div class="card-row">
+                  <div>
+                    <h3>Blood oranges</h3>
+                    <p>$4 · four</p>
+                  </div>
+                  <button class="icon-btn" type="button" aria-label="Add oranges">+</button>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article id="honey" class="card">
+                <div class="swatch honey" aria-hidden="true"></div>
+                <div class="card-row">
+                  <div>
+                    <h3>Wildflower honey</h3>
+                    <p>$12 · jar</p>
+                  </div>
+                  <button class="icon-btn" type="button" aria-label="Add honey">+</button>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <section id="note" class="journal">
+          <h2>From the stall</h2>
+          <p id="blurb">The oranges were still cold when we packed them. If a line of type feels tight on your phone, select the words and leave a note.</p>
+        </section>
+
+        <section id="visit" class="visit">
+          <h2>Get the Friday note</h2>
+          <form>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+            <button class="btn" type="submit">Join</button>
+          </form>
+        </section>
+      </main>
+
+      <footer>
+        <p>Kindred Market is a fictional page for trying Fixit. On this demo the tool is on. On a production site it stays hidden until you enable it.</p>
+      </footer>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
