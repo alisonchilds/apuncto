@@ -41,16 +41,16 @@ export type Note = {
   screenshot: string | null;
 };
 
-export type PinpointOptions = {
+export type ApunctoOptions = {
   /**
    * Force the widget on or off.
-   * When omitted, Pinpoint turns on for `NODE_ENV=development`, for `?pinpoint` (unless the value is 0/false/off),
-   * or when localStorage `pinpoint` is `1`, `true`, or `on`. Otherwise it stays off.
+   * When omitted, Apuncto turns on for `NODE_ENV=development`, for `?apuncto` (unless the value is 0/false/off),
+   * or when localStorage `apuncto` is `1`, `true`, or `on`. Otherwise it stays off.
    */
   enabled?: boolean | (() => boolean);
-  /** Query parameter that opts in. Default `pinpoint`. */
+  /** Query parameter that opts in. Default `apuncto`. */
   queryParam?: string;
-  /** localStorage key that opts in when set to `1`, `true`, or `on`. Default `pinpoint`. */
+  /** localStorage key that opts in when set to `1`, `true`, or `on`. Default `apuncto`. */
   storageFlag?: string;
   /** HTTPS or HTTP URL that receives each saved note as JSON. */
   endpoint?: string;
@@ -64,13 +64,13 @@ export type PinpointOptions = {
   onDelete?: (note: Note) => void;
 };
 
-export type PinpointHandle = {
-  /** False when Pinpoint stayed hidden because it is not enabled. */
+export type ApunctoHandle = {
+  /** False when Apuncto stayed hidden because it is not enabled. */
   active: boolean;
   stop: () => void;
   getNotes: () => Note[];
 };
 
-export const PINPOINT_VERSION = '0.1.0';
-export const DEFAULT_QUERY_PARAM = 'pinpoint';
-export const DEFAULT_STORAGE_FLAG = 'pinpoint';
+export const APUNCTO_VERSION = '0.1.0';
+export const DEFAULT_QUERY_PARAM = 'apuncto';
+export const DEFAULT_STORAGE_FLAG = 'apuncto';

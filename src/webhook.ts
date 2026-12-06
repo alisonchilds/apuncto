@@ -2,7 +2,7 @@ import type { Note } from './types';
 
 export type WebhookBody = {
   version: 1;
-  source: 'pinpoint-ui';
+  source: 'apuncto';
   sentAt: string;
   note: Note;
 };
@@ -11,7 +11,7 @@ export function toWebhookBody(note: Note, sentAt = new Date().toISOString()): We
   const clone = typeof structuredClone === 'function' ? structuredClone(note) : (JSON.parse(JSON.stringify(note)) as Note);
   return {
     version: 1,
-    source: 'pinpoint-ui',
+    source: 'apuncto',
     sentAt,
     note: clone,
   };
@@ -32,7 +32,7 @@ export async function postNote(
   init: { headers?: Record<string, string>; credentials?: RequestCredentials; sentAt?: string } = {},
 ): Promise<void> {
   if (!isHttpUrl(endpoint, typeof location !== 'undefined' ? location.href : undefined)) {
-    throw new Error('Pinpoint endpoint must be an http(s) URL.');
+    throw new Error('Apuncto endpoint must be an http(s) URL.');
   }
   const response = await fetch(endpoint, {
     method: 'POST',
@@ -45,5 +45,5 @@ export async function postNote(
     body: JSON.stringify(toWebhookBody(note, init.sentAt)),
     keepalive: true,
   });
-  if (!response.ok) throw new Error(`Pinpoint endpoint responded ${response.status}`);
+  if (!response.ok) throw new Error(`Apuncto endpoint responded ${response.status}`);
 }

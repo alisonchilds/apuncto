@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { start, type PinpointOptions } from './index';
+import { start, type ApunctoOptions } from './index';
 
-export type PinpointProps = PinpointOptions;
+export type ApunctoProps = ApunctoOptions;
 
 /**
- * Mount Pinpoint while this component is on the page.
+ * Mount Apuncto while this component is on the page.
  * Callbacks are read from the latest render, so inline functions are safe.
  */
-export function Pinpoint(props: PinpointProps): null {
+export function Apuncto(props: ApunctoProps): null {
   const latest = useRef(props);
   latest.current = props;
   const { enabled, endpoint, queryParam, storageFlag, screenshot, credentials } = props;

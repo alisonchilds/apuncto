@@ -1,20 +1,20 @@
 {
-  "name": "pinpoint-ui",
+  "name": "apuncto",
   "version": "0.1.0",
   "description": "Visual feedback for web apps. Tap an element on your phone or desktop, leave a note, and hand a coding agent a clear brief.",
   "license": "MIT",
   "type": "module",
   "author": "alisonchilds",
-  "homepage": "https://github.com/alisonchilds/tapnote#readme",
+  "homepage": "https://github.com/alisonchilds/apuncto#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alisonchilds/tapnote.git"
+    "url": "git+https://github.com/alisonchilds/apuncto.git"
   },
   "bugs": {
-    "url": "https://github.com/alisonchilds/tapnote/issues"
+    "url": "https://github.com/alisonchilds/apuncto/issues"
   },
   "keywords": [
-    "pinpoint-ui",
+    "apuncto",
     "visual-feedback",
     "annotation",
     "web-component",
@@ -29,8 +29,8 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "unpkg": "./dist/pinpoint.js",
-  "jsdelivr": "./dist/pinpoint.js",
+  "unpkg": "./dist/apuncto.js",
+  "jsdelivr": "./dist/apuncto.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

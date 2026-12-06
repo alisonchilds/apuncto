@@ -5,9 +5,9 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/auto.ts'),
-      name: 'pinpointUi',
+      name: 'apunctoUi',
       formats: ['iife'],
-      fileName: () => 'pinpoint.js',
+      fileName: () => 'apuncto.js',
     },
     outDir: 'dist',
     emptyOutDir: false,

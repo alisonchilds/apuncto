@@ -3,13 +3,13 @@ import { readScriptOptions } from '../src/scriptOptions';
 
 afterEach(() => {
   document.body.innerHTML = '';
-  delete window.pinpointConfig;
-  delete window.pinpoint;
+  delete window.apunctoConfig;
+  delete window.apuncto;
 });
 
 describe('readScriptOptions', () => {
   test('data attributes override the global config', () => {
-    window.pinpointConfig = { endpoint: '/from-config', queryParam: 'review', screenshot: true };
+    window.apunctoConfig = { endpoint: '/from-config', queryParam: 'review', screenshot: true };
     const script = document.createElement('script');
     script.dataset.endpoint = '/from-script';
     script.dataset.enabled = 'true';
@@ -23,8 +23,8 @@ describe('readScriptOptions', () => {
     });
   });
 
-  test('reads a plain window.pinpoint object', () => {
-    window.pinpoint = { enabled: true, storageFlag: 'show-pinpoint' };
-    expect(readScriptOptions()).toMatchObject({ enabled: true, storageFlag: 'show-pinpoint' });
+  test('reads a plain window.apuncto object', () => {
+    window.apuncto = { enabled: true, storageFlag: 'show-apuncto' };
+    expect(readScriptOptions()).toMatchObject({ enabled: true, storageFlag: 'show-apuncto' });
   });
 });

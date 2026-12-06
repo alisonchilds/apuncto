@@ -28,12 +28,12 @@ function note(overrides: Partial<Note> = {}): Note {
 
 describe('notesToMarkdown', () => {
   test('returns a short document when there are no notes', () => {
-    expect(notesToMarkdown([])).toBe('# Pinpoint\n\nNo notes yet.\n');
+    expect(notesToMarkdown([])).toBe('# Apuncto\n\nNo notes yet.\n');
   });
 
   test('includes the selector, page, box, and the note itself', () => {
     const markdown = notesToMarkdown([note()]);
-    expect(markdown).toContain('# Pinpoint');
+    expect(markdown).toContain('# Apuncto');
     expect(markdown).toContain('- Page: Kindred Market');
     expect(markdown).toContain('- URL: https://example.com/market');
     expect(markdown).toContain('- Viewport: 390×844, dpr 3');
