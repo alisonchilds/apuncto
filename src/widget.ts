@@ -271,11 +271,17 @@ class ApunctoWidget extends HTMLElement {
     this.heading = document.createElement('h2');
     this.heading.id = 'apuncto-title';
     this.heading.tabIndex = -1;
-    this.heading.textContent = 'Notes';
+    this.heading.textContent = `Your notes (${view.notes.length})`;
     const sub = document.createElement('p');
     sub.className = 'sub';
-    sub.textContent = 'On this page';
+    sub.textContent = 'Notes for this page. Copy them and paste to your agent.';
     const items = document.createElement('div');
+    if (view.notes.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'sub';
+      empty.textContent = 'Tap Add a note, then tap anything on the page.';
+      items.append(empty);
+    }
     for (const note of [...view.notes].reverse()) {
       const row = document.createElement('div');
       row.className = 'item';
@@ -301,8 +307,11 @@ class ApunctoWidget extends HTMLElement {
     this.body.replaceChildren(this.heading, sub, items);
 
     const copy = button('primary', view.copyLabel);
+    copy.setAttribute('aria-label', 'Copy notes for agent');
     copy.addEventListener('click', () => this.actions?.onCopy());
-    const mark = button('text', 'Mark something');
+    const addLabel = view.notes.length === 0 ? 'Add a note' : 'Add another note';
+    const mark = button('text', addLabel);
+    mark.setAttribute('aria-label', addLabel);
     mark.addEventListener('click', () => this.actions?.onMark());
     this.visibleStatus = document.createElement('p');
     this.visibleStatus.className = 'visible-status';
@@ -457,7 +466,7 @@ export class ApunctoController {
   private status = '';
   private confirmDeleteId: string | null = null;
   private confirmEditDelete = false;
-  private copyLabel = 'Copy for agent';
+  private copyLabel = 'Copy notes for agent';
   private manualCopy: string | null = null;
   private saving = false;
   private disposed = false;
@@ -620,8 +629,7 @@ export class ApunctoController {
       this.render();
       return;
     }
-    if (this.notes.length > 0) this.openList();
-    else this.startPicking();
+    this.openList();
   }
 
   private onMark(): void {
@@ -744,12 +752,6 @@ export class ApunctoController {
       }
     }
     this.status = 'Deleted.';
-    if (this.notes.length === 0) {
-      this.mode = 'idle';
-      this.render();
-      this.position();
-      return;
-    }
     this.openList();
     this.status = 'Deleted.';
     this.render();
@@ -799,9 +801,9 @@ export class ApunctoController {
     this.draft = null;
     this.saving = false;
     this.mode = 'list';
-    this.copyLabel = 'Copy for agent';
+    this.copyLabel = 'Copy notes for agent';
     this.manualCopy = null;
-    this.status = this.options.endpoint ? 'Saved on this device. Sending…' : 'Saved on this device.';
+    this.status = this.options.endpoint ? 'Saved only in this browser. Sending…' : 'Saved only in this browser.';
     this.render();
     this.position();
     if (!this.options.endpoint) return;
@@ -812,12 +814,12 @@ export class ApunctoController {
     })
       .then(() => {
         if (this.disposed || epoch !== this.epoch) return;
-        this.status = 'Saved on this device and sent.';
+        this.status = 'Saved only in this browser and sent.';
         this.render();
       })
       .catch(() => {
         if (this.disposed || epoch !== this.epoch) return;
-        this.status = 'Saved on this device. The endpoint did not accept it.';
+        this.status = 'Saved only in this browser. The endpoint did not accept it.';
         this.render();
       });
   }
@@ -827,16 +829,10 @@ export class ApunctoController {
     const ok = await copyText(markdown);
     if (this.disposed || this.mode !== 'list') return;
     if (ok) {
-      this.copyLabel = 'Copied';
+      this.copyLabel = 'Copy notes for agent';
       this.manualCopy = null;
-      this.status = 'Copied notes for your agent.';
+      this.status = 'Copied. Paste it to your agent.';
       this.render();
-      window.clearTimeout(this.copyTimer);
-      this.copyTimer = window.setTimeout(() => {
-        if (this.disposed) return;
-        this.copyLabel = 'Copy for agent';
-        this.render();
-      }, 1600);
       return;
     }
     this.manualCopy = markdown;
