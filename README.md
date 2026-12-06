@@ -69,10 +69,10 @@ The React entry renders nothing. It mounts the same widget and removes it on unm
 
 A single round button sits over the page. It does not restyle the host: controls and CSS live in a shadow tree.
 
-- Tap the button to annotate. With no saved notes, that starts annotate mode immediately. With saved notes, it opens the list, and **Mark something** starts annotate mode.
+- Tap the button to open your notes for this page. **Add a note** starts annotate mode when none are saved yet. **Add another note** does the same once a note exists.
 - Tap or click an element. It is outlined, and the note sheet opens. **Parent** walks up one element, which is the reliable way to hit a small control on a phone. You can also select text and annotate that passage.
 - The sheet uses a 16px field so iOS Safari does not zoom on focus. It follows the visual viewport, so it sits above the keyboard, and it respects the safe area when the keyboard is closed. Dictation uses the normal system keyboard.
-- **Save** keeps the note for this page. **Copy for agent** puts markdown on the clipboard. **Delete** asks you to confirm.
+- **Save** keeps the note for this page and says it is saved only in this browser. **Copy notes for agent** puts markdown on the clipboard, then says “Copied. Paste it to your agent.” **Delete** asks you to confirm. With no notes, the sheet says “Tap Add a note, then tap anything on the page.”
 - Add `data-apuncto-ignore` to anything that should not be annotated (cookie banners, your own chat).
 
 ## When it appears
@@ -142,11 +142,11 @@ The `apuncto` query param is not part of the storage key, so turning the tool on
 
 The save still lands in `localStorage` if the request fails. Relative endpoints are resolved against the page URL. `javascript:` and other non-http schemes are refused.
 
-A 2xx response is success. Anything else, or a network error, leaves the note on the device and says the endpoint did not accept it.
+A 2xx response is success. Anything else, or a network error, leaves the note in this browser and says the endpoint did not accept it.
 
 ## Markdown
 
-**Copy for agent** builds one brief for the notes on the current page: URL, title, viewport, user agent, the note text, the selector, the element text, the box, and any selected text. Screenshot bytes are left out of the markdown so the clipboard stays usable. They travel with the webhook when capture succeeded.
+**Copy notes for agent** builds one brief for the notes on the current page: URL, title, viewport, user agent, the note text, the selector, the element text, the box, and any selected text. Screenshot bytes are left out of the markdown so the clipboard stays usable. They travel with the webhook when capture succeeded.
 
 If the clipboard is blocked, the same markdown is shown in the sheet so it can be selected by hand.
 

@@ -68,6 +68,10 @@ describe('widget', () => {
     document.body.innerHTML = '<h1 id="hero-title">Groceries for the week</h1>';
     const handle = start({ enabled: true, screenshot: false });
     (shadow().querySelector('.launcher') as HTMLButtonElement).click();
+    expect(shadow().querySelector('h2')?.textContent).toBe('Your notes (0)');
+    expect(shadow().textContent).toContain('Tap Add a note, then tap anything on the page.');
+    expect(press('Add a note').getAttribute('aria-label')).toBe('Add a note');
+    press('Add a note').click();
     expect(shadow().querySelector('.launcher')?.getAttribute('aria-pressed')).toBe('true');
 
     const heading = document.querySelector('#hero-title');
@@ -83,26 +87,31 @@ describe('widget', () => {
 
     expect(handle.getNotes()).toHaveLength(1);
     expect(handle.getNotes()[0]?.target.selector).toBe('#hero-title');
-    expect(shadow().querySelector('h2')?.textContent).toBe('Notes');
+    expect(shadow().querySelector('h2')?.textContent).toBe('Your notes (1)');
+    expect(shadow().textContent).toContain('Notes for this page. Copy them and paste to your agent.');
+    expect(shadow().textContent).toContain('Saved only in this browser.');
+    expect(press('Add another note').getAttribute('aria-label')).toBe('Add another note');
 
-    press('Copy for agent').click();
+    press('Copy notes for agent').click();
     await new Promise((resolve) => setTimeout(resolve, 0));
     const manual = shadow().querySelector('textarea');
     const live = shadow().querySelector('[role="status"]')?.textContent ?? '';
     const markdown = manual instanceof HTMLTextAreaElement ? manual.value : live;
-    expect(markdown).toMatch(/hero-title|Copied notes/);
+    expect(markdown).toMatch(/hero-title|Copied\. Paste it to your agent/);
     expect(notesOf(handle)).toContain('The heading collides with the nav.');
 
     press('Delete').click();
     press('Confirm').click();
     expect(handle.getNotes()).toEqual([]);
-    expect(shadow().querySelector('.launcher')?.getAttribute('aria-label')).toBe('Start an Apuncto note');
+    expect(shadow().querySelector('h2')?.textContent).toBe('Your notes (0)');
+    expect(press('Add a note').textContent).toBe('Add a note');
   });
 
   test('moves the selection to the parent element', () => {
     document.body.innerHTML = '<article id="card"><button aria-label="Add oats">+</button></article>';
     start({ enabled: true, screenshot: false });
     (shadow().querySelector('.launcher') as HTMLButtonElement).click();
+    press('Add a note').click();
     const small = document.querySelector('article button');
     if (!small) throw new Error('missing button');
     tap(small);
@@ -116,6 +125,7 @@ describe('widget', () => {
     document.body.innerHTML = '<a id="browse" href="#market">Browse</a>';
     start({ enabled: true, screenshot: false });
     (shadow().querySelector('.launcher') as HTMLButtonElement).click();
+    press('Add a note').click();
     const link = document.querySelector('#browse');
     if (!link) throw new Error('missing link');
     const click = tap(link);
@@ -128,6 +138,7 @@ describe('widget', () => {
     document.body.innerHTML = '<p id="blurb">Chosen this morning at the harbor.</p>';
     start({ enabled: true, screenshot: false });
     (shadow().querySelector('.launcher') as HTMLButtonElement).click();
+    press('Add a note').click();
     const blurb = document.querySelector('#blurb');
     const text = blurb?.firstChild;
     if (!blurb || !text) throw new Error('missing copy');
